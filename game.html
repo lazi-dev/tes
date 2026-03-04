@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Order WA - Full Media</title>
+    <style>
+        * { box-sizing: border-box; }
+        body, html { 
+            margin: 0; padding: 0; height: 100%; overflow: hidden; 
+            font-family: 'Segoe UI', sans-serif; background-color: #000; 
+        }
+
+        /* Video Background Langsung Muncul */
+        #video-bg {
+            position: fixed; top: 50%; left: 50%; min-width: 100%; min-height: 100%;
+            width: auto; height: auto; z-index: -1; transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0, 0, 0, 0.3); z-index: 0; 
+        }
+
+        .container { 
+            position: relative; z-index: 1; display: flex; 
+            justify-content: center; align-items: center; height: 100vh; 
+        }
+
+        /* Card Sangat Transparan */
+        .card { 
+            max-width: 400px; width: 85%; 
+            background: rgba(255, 255, 255, 0.2); 
+            padding: 35px; border-radius: 25px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); 
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h2 { 
+            color: #fff; text-align: center; margin-top: 0; margin-bottom: 25px; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); font-weight: 800;
+        }
+
+        label { display: block; margin-top: 15px; font-weight: bold; color: #fff; }
+        
+        input, select { 
+            width: 100%; padding: 12px; margin-top: 8px; border: none; 
+            border-radius: 12px; font-size: 15px; background: rgba(255, 255, 255, 0.85); 
+            outline: none;
+        }
+
+        .btn-order { 
+            width: 100%; background-color: #25D366; color: white; border: none; 
+            padding: 16px; margin-top: 30px; border-radius: 12px; cursor: pointer; 
+            font-size: 16px; font-weight: bold; text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); transition: 0.3s; 
+        }
+
+        .btn-order:hover { 
+            background-color: #128C7E; transform: translateY(-3px); 
+            box-shadow: 0 6px 20px rgba(18, 140, 126, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay loop id="video-bg" playsinline>
+        <source src="https://files.catbox.moe/kh91gj.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="container">
+        <div class="card">
+            <h2>Konfirmasi Pesanan</h2>
+            <form id="orderForm">
+                <label>Pilih Produk:</label>
+                <select id="product">
+                    <option value="Paket Premium - Rp 100.000">Paket Premium - Rp 100.000</option>
+                    <option value="Paket Standard - Rp 50.000">Paket Standard - Rp 50.000</option>
+                    <option value="Custom Order">Custom Order (Tanya Harga)</option>
+                </select>
+
+                <label>Alamat Email (Gmail):</label>
+                <input type="email" id="email" placeholder="contoh@gmail.com" required>
+
+                <button type="button" class="btn-order" onclick="kirimWA()">Order via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Paksa video berputar dengan suara segera setelah load
+        window.addEventListener('DOMContentLoaded', () => {
+            const video = document.getElementById('video-bg');
+            video.muted = false; // Suara aktif
+            video.play();
+        });
+
+        function kirimWA() {
+            const nomorWA = "6288216444856"; 
+            const produk = document.getElementById('product').value;
+            const email = document.getElementById('email').value;
+
+            if (email === "" || !email.includes("@")) {
+                alert("Harap masukkan alamat Email yang valid!");
+                return;
+            }
+
+            const pesan = `*PESANAN BARU DARI WEB*\n` +
+                          `----------------------------\n` +
+                          `*Produk:* ${produk}\n` +
+                          `*Email:* ${email}\n` +
+                          `----------------------------\n` +
+                          `Mohon segera diproses admin!`;
+
+            const url = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>
